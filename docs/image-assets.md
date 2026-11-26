@@ -36,9 +36,7 @@ Use case: illustration-story. Create a wide 3:2 editorial illustration for an ar
 
 内蔵image_genに公開素材を参照画像として渡して6点生成。1200×800 WebPに変換。従来の生活風景イラストを差し替え、各記事の本文に2枚追加。人物・個人の家事記録・私的写真は使用していない。
 
-参照元:
-- 家事: https://weekend-kaji-battle.vercel.app/ の青・オレンジのファイターと配色、および https://weekend-kaji-battle.vercel.app/assets/stamps/rest-rabbit.png
-- Media Shuffle: https://media-shuffle-preview.vercel.app/sample/dawn.jpg （公開デモ「夜明けの水平線」）
+参照素材には、家事アプリのキャラクターと配色、Media Shuffleのデモ画像を使用。
 
 イラストは機能説明用に構成したもので、実画面やスタンプそのものの複製ではない。
 

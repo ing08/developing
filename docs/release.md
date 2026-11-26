@@ -15,7 +15,7 @@ STGは検索除外・解析なし。この初版では完全に同一のZIPを�
 
 1. 正本でコード・記事を変更し、品質ループ・Pythonテスト・JS構文検査を実行。
 2. 変更をコミット・pushし、Check workflow成功を確認。公開前提の変更のみ含める。
-3. docs/staging.mdのQA対象とSTGのversion.jsonを照合する。確認中なら対象切替を合意する。
+3. 確認対象のソースSHAとSTGのversion.jsonを照合する。確認中なら対象切替を合意する。
 
 ## 2. STGへ配備
 
@@ -44,7 +44,7 @@ GitHub Releaseのタグは配備workflowのコミットを指す。実際のサ�
 ## 4. 公開後・復旧
 
 - 本番URLのホーム、カテゴリ、記事、画像、タグ、スマホ表示を確認。source SHAがQA対象と同じか照合。
-- docs/staging.mdを更新し、本番run・Release URL・検証結果を記録。初回公開は旧サイトからの移行を意味しない。
+- 運用記録に本番run・Release URL・検証結果を記録する。
 - 配備後のsmokeまたはRelease保存が失敗した場合、本番が既に更新されている可能性がある。公開SHAとrunを確認し、単純な「未公開」と判断しない。
 - STG artifactは90日で期限切れ。期限切れの場合は同じソースSHAを再配備・再QA。失われた成果物を再ビルドして確認済み扱いしない。
 - 過去に公開した版へ戻す場合はGitHub Release保存済みのZIPを用いる。本人の復旧指示を受け、同じproduction承認を通す。
@@ -57,9 +57,7 @@ staging_run_idとrollback_tagは排他。既存サイトfutari-kaji-notesへは�
 
 ## 初期設定
 
-Pagesは両repoともGitHub Actions source。本番のproduction環境にrequired reviewer ing08、管理者バイパス禁止、main branch限定を設定。
-本人が実行したworkflowも本人が承認できるようprevent_self_review=false。自動エージェントによる承認禁止はAGENTS.mdにも記載する。
-STGのgithub-pages環境はmain branch限定。GITHUB_TOKENは各repoのPages権限のみ。STGは公開正本をread-only checkoutする。
+両リポジトリともGitHub ActionsからPagesへ配備する。STGは公開正本を読み取り専用で取得する。本番配備にはproduction環境での承認が必要。
 
 ## 配備なしの検証
 

@@ -5,7 +5,7 @@
 - STG: https://ing08.github.io/developing-stg/
 - 本番: https://ing08.github.io/developing/ （2026-10-16 初回公開）
 - 既存家事記事: https://ing08.github.io/futari-kaji-notes/ （継続運用）
-- [公開手順](docs/release.md) / [STG引継ぎ](docs/staging.md)
+- [公開手順](docs/release.md) / [STGの確認手順](docs/staging.md)
 
 ## 構成
 
