@@ -6,7 +6,9 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - run: python3 -m unittest discover -s scripts -p 'test_*.py'
       - run: node --check site/app.js && node --check site/data.js && node --check site/catalog.js && node --check site/library.js && node --check site/routes.js
       - run: node --test scripts/*.test.cjs
