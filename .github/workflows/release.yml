@@ -34,7 +34,7 @@ jobs:
         run: |
           python3 scripts/release_input.py
       - run: python3 scripts/bundle.py verify candidate build/site
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-bundle
           path: candidate/
